@@ -80,9 +80,6 @@ pulseai/
 
 ## 👤 Author
 
-**Your Name** · Full-stack Developer
-📧 you@example.com · [GitHub](https://github.com/your-username) · [LinkedIn](https://linkedin.com/in/your-username)
+**Rana Yashkumar** · 
+📧 ranay6342@gmail.com · [GitHub](https://github.Itzyash242)
 
-## 📄 License
-
-MIT. See [LICENSE](LICENSE).

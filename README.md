@@ -6,6 +6,9 @@
 
 ### An AI chat app with streaming answers, English and Gujarati output, quizzes and saved history.
 
+![PHP](https://img.shields.io/badge/PHP-8-777BB4?logo=php&logoColor=white)
+![XAMPP](https://img.shields.io/badge/Runs%20on-XAMPP-FB7A24?logo=xampp&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
 </div>
 

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="PulseAI is a real-time AI chat application with accounts, streaming responses, chat history and image generation.">
+<title>PulseAI – Real-time AI Chat Application</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#5b5bf0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo"><i></i>PulseAI</div><div><a href="#features">Features</a><a href="#demo">Live Demo</a><a href="#how">How it works</a><a href="#tech">Tech Stack</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero">
+<span class="badge">⚡ Real-time AI conversations</span>
+<h1>Ask anything. Get answers <span>instantly</span></h1>
+<p>PulseAI is a real-time AI chat application with streaming responses, conversation memory and saved chat history, built with a clean, fast and responsive interface.</p>
+<a class="btn p" href="#demo">Try the live demo</a><a class="btn s" href="#tech">View architecture</a>
+<div class="stats"><div><b>Streaming</b><small>Live token output</small></div><div><b>Multi-chat</b><small>Saved history</small></div><div><b>Responsive</b><small>Mobile and desktop</small></div></div>
+</header>
+
+<section id="demo">
+<h2>Try it live</h2><p class="sub">Ask any question: coding, math, writing or general knowledge.</p>
+<div class="app">
+<div class="bd" id="bd"></div>
+<div class="auth" id="auth"><div class="ac"><div class="ic">💬</div><h3 style="margin:6px 0 0">Welcome to PulseAI</h3><p style="margin:4px 0 0;color:var(--muted);font-size:14px">Log in or create an account to start chatting.</p>
+<div class="tabs"><button id="tl" class="on">Log in</button><button id="ts">Sign up</button></div>
+<input class="in" id="fn" placeholder="Full name" maxlength="40" autocomplete="name" style="display:none">
+<input class="in" id="em" type="email" placeholder="Email address" autocomplete="email">
+<input class="in" id="pw" type="password" placeholder="Password (min 8 characters)" autocomplete="current-password">
+<div class="err" id="ae"></div><button class="btn p" id="ab" style="width:100%">Log in</button>
+<div class="note">Your account and chats are stored securely on the server.</div></div></div>
+<div class="side"><button class="btn p" id="nc">+ New chat</button><div id="list" class="list"></div><div class="menu" id="menu"><button id="mset">⚙️ Settings</button><button id="mout">↪ Log out</button></div><div class="usr" id="usr"><div class="av" id="uav">U</div><div><b id="un">User</b><small id="ue"></small></div></div></div>
+<div class="main">
+<div class="top"><button class="mn" id="mn" aria-label="Chat history">☰</button><span style="flex:1">PulseAI Assistant</span><select class="ib" id="lg" aria-label="Answer language"><option value="en">English</option><option value="gu">Gujarati (ગુજરાતી)</option><option value="both">English + Gujarati</option></select><button class="ib" id="exp" title="Download this chat as Markdown">⬇ Export</button><button class="btn p nw" id="nc2">+ New</button><small>● Online</small></div>
+<div id="msgs"></div>
+<div class="send"><textarea id="inp" rows="1" placeholder="Message PulseAI…"></textarea><button class="btn p" id="snd">Send</button></div>
+</div></div>
+</section>
+
+<section id="features">
+<h2>Key features</h2><p class="sub">Everything you expect from a modern AI chat product.</p>
+<div class="grid">
+<div class="card"><div class="ic">⚡</div><h3>Streaming responses</h3><p>Answers appear word by word in real time, with no waiting for the full reply.</p></div>
+<div class="card"><div class="ic">🧠</div><h3>Conversation memory</h3><p>The assistant remembers earlier messages, so follow-up questions just work.</p></div>
+<div class="card"><div class="ic">🗂️</div><h3>Chat history</h3><p>Start new chats and switch between previous conversations at any time.</p></div>
+<div class="card"><div class="ic">💻</div><h3>Code formatting</h3><p>Code blocks, inline code and bold text are rendered cleanly.</p></div>
+<div class="card"><div class="ic">🔒</div><h3>Safe rendering</h3><p>All content is escaped before display to prevent injection attacks.</p></div>
+<div class="card"><div class="ic">👤</div><h3>Accounts &amp; settings</h3><p>Sign up, log in, log out and manage your profile, theme and response style.</p></div>
+<div class="card"><div class="ic">🌐</div><h3>English &amp; Gujarati answers</h3><p>Choose English, Gujarati or both side by side. Switch any time from the chat header.</p></div>
+<div class="card"><div class="ic">🎓</div><h3>Learn Loop</h3><p>Turn any answer into a 3-question quiz. The chat checks that you understood it, not just that you read it.</p></div>
+<div class="card"><div class="ic">🛡️</div><h3>Secure by design</h3><p>Passwords are hashed with bcrypt, sessions use signed tokens, and login attempts are rate limited.</p></div>
+<div class="card"><div class="ic">📱</div><h3>Fully responsive</h3><p>Works smoothly on phones, tablets and desktops in light and dark mode.</p></div>
+</div></section>
+
+<section id="how">
+<h2>How it works</h2><p class="sub">From your message to a streamed answer in four steps.</p>
+<div class="grid">
+<div class="card"><div class="ic">1️⃣</div><h3>Sign in</h3><p>Create an account or log in. The server returns a signed token that secures every request.</p></div>
+<div class="card"><div class="ic">2️⃣</div><h3>Send a message</h3><p>Your message and recent context go to the PHP server, which forwards them to the AI model.</p></div>
+<div class="card"><div class="ic">3️⃣</div><h3>Stream the answer</h3><p>The server calls the AI model and forwards each token to your screen as soon as it is generated.</p></div>
+<div class="card"><div class="ic">4️⃣</div><h3>Keep your history</h3><p>Chats are saved to your account, so you can continue any conversation on any device.</p></div>
+</div></section>
+
+<section id="tech">
+<h2>Tech stack &amp; architecture</h2><p class="sub">The tools that power PulseAI under the hood.</p>
+<div class="tech"><span>PHP 8</span><span>Apache / XAMPP</span><span>cURL</span><span>Server-Sent Events</span><span>Signed tokens (HMAC)</span><span>bcrypt</span><span>Vanilla JavaScript</span><span>OpenAI-compatible API</span></div>
+<div class="flow"><b>Browser</b>→<b>HTTP + token</b>→<b>PHP API</b>→<b>LLM API</b>→<b>Streamed reply (SSE)</b></div>
+</section>
+
+<footer id="contact">
+<b style="color:var(--text)">Built by Your Name</b> · Full-stack Developer<br>
+<a href="mailto:you@example.com" style="color:var(--brand)">you@example.com</a> · GitHub · LinkedIn<br>© 2026 PulseAI. <a href="privacy.html" style="color:var(--brand)">Privacy &amp; Terms</a>
+</footer>
+</div>
+
+<div class="modal" id="modal"><div class="mc"><h3>Settings</h3>
+<label>Email</label><input class="in" id="se" disabled>
+<label>Display name</label><input class="in" id="sn" maxlength="40">
+<label>Appearance</label><div class="seg" id="st"><button data-v="system">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div>
+<label>Answer language</label><div class="seg" id="sl"><button data-v="en">English</button><button data-v="gu">Gujarati</button><button data-v="both">Both</button></div>
+<label>Response style</label><div class="seg" id="ss"><button data-v="concise">Concise</button><button data-v="balanced">Balanced</button><button data-v="detailed">Detailed</button></div>
+<div style="display:flex;gap:8px;margin-top:18px"><button class="btn p" id="sv" style="flex:1">Save changes</button><button class="btn s" id="sc" style="margin:0">Cancel</button></div>
+<label>Change password</label><input class="in" id="cp" type="password" placeholder="Current password" autocomplete="current-password"><input class="in" id="np" type="password" placeholder="New password (min 8 characters)" autocomplete="new-password"><button class="btn s" id="cpb" style="margin:0 0 4px">Update password</button>
+<label>Privacy &amp; account</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" id="sex" style="margin:0">Export my data</button><button class="btn danger" id="scl">Clear all chats</button><button class="btn danger" id="sdl">Delete account</button></div>
+<div class="err" id="sx" style="margin-top:10px"></div></div></div>
+<div class="modal" id="qz"><div class="mc"><h3>🎓 Learn Loop</h3><div id="qb"></div><button class="btn s" id="qx" style="margin:14px 0 0">Close</button></div></div>
+<script src="app.js"></script>
+</body>
+</html>
